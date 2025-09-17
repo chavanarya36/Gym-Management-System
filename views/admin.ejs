@@ -16,6 +16,7 @@
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./styles/admin.css">
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script> -->
 
     <!-- <script src="/scripts/admin.js" defer></script> -->
 </head>
@@ -36,6 +37,7 @@
                 <span class="material-icons-outlined">email</span>
                 <span class="material-icons-outlined">account_circle</span>
             </div>
+            <button class="logout" onclick="logout()">LOGOUT</button>
         </header>
         <!-- End Header -->
 
@@ -43,34 +45,34 @@
         <aside id="sidebar">
             <div class="sidebar-title">
                 <div class="sidebar-brand">
-                    <span class="material-icons-outlined">shopping_cart</span> STORE
+                    <span class="material-icons-outlined"></span> FLEXFIT
                 </div>
                 <span class="material-icons-outlined" onclick="closeSidebar()">close</span>
             </div>
 
             <ul class="sidebar-list">
                 <li class="sidebar-list-item">
-                    <a href="#" target="_blank">
+                    <a>
                         <span class="material-icons-outlined">dashboard</span> Dashboard
                     </a>
                 </li>
                 <li class="sidebar-list-item">
-                    <a href="#" target="_blank">
+                    <a href="http://localhost:5555/">
                         <span class="material-icons-outlined">inventory_2</span> Users
                     </a>
                 </li>
                 <li class="sidebar-list-item">
-                    <a href="#" target="_blank">
+                    <a href="http://localhost:5555/">
                         <span class="material-icons-outlined">category</span> Membership
                     </a>
                 </li>
                 <li class="sidebar-list-item">
-                    <a href="#" target="_blank">
+                    <a href="http://localhost:5555/">
                         <span class="material-icons-outlined">groups</span> Trainers
                     </a>
                 </li>
                 <li class="sidebar-list-item">
-                    <a href="#" target="_blank">
+                    <a href="http://localhost:5555/">
                         <span class="material-icons-outlined">fact_check</span> Equipments
                     </a>
                 </li>
@@ -101,7 +103,9 @@
                         <h3>USERS</h3>
                         <span class="material-icons-outlined">inventory_2</span>
                     </div>
-                    <h1>10</h1>
+                    <h1>
+                        <%= member %>
+                    </h1>
                 </div>
 
                 <div class="card">
@@ -109,7 +113,9 @@
                         <h3>MEMBERSHIP</h3>
                         <span class="material-icons-outlined">category</span>
                     </div>
-                    <h1>5</h1>
+                    <h1>
+                        <%= memberships %>
+                    </h1>
                 </div>
 
                 <div class="card">
@@ -117,7 +123,9 @@
                         <h3>TRAINERS</h3>
                         <span class="material-icons-outlined">groups</span>
                     </div>
-                    <h1>10</h1>
+                    <h1>
+                        <%= trainers %>
+                    </h1>
                 </div>
 
                 <div class="card">
@@ -125,7 +133,9 @@
                         <h3>EQUIPMENTS</h3>
                         <span class="material-icons-outlined">notification_important</span>
                     </div>
-                    <h1>6</h1>
+                    <h1>
+                        <%= equipments %>
+                    </h1>
                 </div>
 
             </div>
@@ -149,8 +159,28 @@
     </div>
 
     <!-- Scripts -->
+    <script>
+        function logout() {
+            fetch("http://localhost:8080/auth/logout", {
+                method: "POST", // Assuming you are making a POST request
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${localStorage.getItem("refreshToken")}`
+                }, body: JSON.stringify({ id: localStorage.getItem("id") })
+            })
+                .then(res => res.json())
+                .then(res => {
+                    console.log(res);
+                    localStorage.removeItem("refreshToken");
+                    window.location.replace('/') // Trigger the click event on the refresh button
+                })
+                .catch(error => {
+                    console.error("Error:", error);
+                });
+        }
+    </script>
     <!-- ApexCharts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/apexcharts/3.35.5/apexcharts.min.js"></script>
+
     <!-- Custom JS -->
 
 </body>

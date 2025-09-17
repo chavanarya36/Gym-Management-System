@@ -46,7 +46,7 @@ signUp.addEventListener("click", async (e) => {
         gender: gender.toLowerCase()
     }
     try {
-        await fetch("http://localhost:8080/auth/register", {
+        await fetch("http://localhost:7000/auth/register", {
             method: "post",
             headers: {
                 'Content-Type': 'application/json'

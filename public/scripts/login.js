@@ -15,7 +15,7 @@ signIn.addEventListener("click", async (e) => {
     if (!validateEmail(email)) return alert("Enter a valid email")
 
 
-    const response = await fetch('http://localhost:8080/auth/login', {
+    const response = await fetch('http://localhost:7000/auth/login', {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
@@ -27,8 +27,8 @@ signIn.addEventListener("click", async (e) => {
         return alert(data.status)
     }
     localStorage.setItem("refreshToken", JSON.stringify(data.token))
-    // alert(data.status)
-    validatedFetch("http://localhost:8080/loggedin", { id: data.user.id })
+    alert(data.status)
+    validatedFetch("http://localhost:7000/loggedin", { id: data.user.id })
     // return window.location.replace('/')
 })
 
@@ -47,11 +47,11 @@ function validatedFetch(url, body, fun) {
             method: "GET"
         }
     ).then(
-        window.location.href = "http://localhost:8080/user"
+        window.location.href = "http://localhost:7000/user"
     )
     // .then(res => res.text()).then(res => {
     //     if (res.status === "token expired") {
-    //         fetch("http://localhost:8080/auth/regenrate", {
+    //         fetch("http://localhost:6000/auth/regenrate", {
     //             headers: {
     //                 "Authorization": 'Bearer ' + localStorage.getItem("refreshToken")
     //             },

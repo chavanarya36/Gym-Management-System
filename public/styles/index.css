@@ -55,6 +55,10 @@ ul li button {
     font-size: 18px;
 }
 
+.no-border {
+    border: none !important;
+}
+
 ul li button:hover {
     background-color: transparent;
     color: rgb(4, 180, 4);

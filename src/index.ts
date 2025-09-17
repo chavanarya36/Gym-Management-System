@@ -1,47 +1,19 @@
-// import express, { Express, Request, Response } from "express";
-// import cookieParser from "cookie-parser";
-// // import cors from 'cors';
-// import * as CUSTOMROUTER from "./routes/auth"
-// import { admincheck } from "./middleware/index"
-
-// const APP: Express = express();
-// const PORT: Number = 8080;
-
-// APP.use(express.static("public"))
-// APP.use(express.urlencoded({ extended: true }))
-// // APP.use(cors())
-// APP.use(express.json())
-// APP.use(cookieParser());
-// APP.use("/auth", CUSTOMROUTER.default)
-
-// APP.get("/", (req: Request, res: Response) => {
-//     return res.sendFile("/index.html")
-// })
-
-// APP.get("/register", (req: Request, res: Response) => {
-//     return res.sendFile("/register.html")
-// })
-
-// APP.get("/login", (req: Request, res: Response) => {
-//     return res.sendFile("/login.html")
-// })
-
-// APP.listen(PORT, () => {
-//     console.log(`server running on localhost:${PORT}`)
-// })
-
 import express, { Express, Request, Response } from "express";
 import cookieParser from "cookie-parser";
+import cors from "cors";
 import * as CUSTOMROUTER from "./routes/auth"
 import { authenticCheck, admincheck } from "./middleware/index"
-import { name } from "ejs";
 import jwt from "jsonwebtoken";
 import { PrismaClient } from "@prisma/client";
 
 const APP: Express = express();
-const PORT: Number = 8080;
+const PORT: Number = 7000;
 const prisma = new PrismaClient()
 
+APP.use(cors({
+    origin: 'http://localhost:7000',
+    credentials: true
+}));
 APP.use(express.static("public"))
 APP.use(express.urlencoded({ extended: true }))
 APP.use(express.json())
@@ -95,10 +67,23 @@ APP.get("/login", (req: Request, res: Response) => {
     return res.sendFile("login.html")
 })
 
-APP.get("/admin", admincheck, (req: Request, res: Response) => {
+APP.get("/admin", admincheck, async (req: Request, res: Response) => {
     // return res.json({ status: "you are watching admin only page" }).status(200)
-    return res.render("admin")
+    const users = await prisma.user.count({ where: { admin: false } });
+    const membership = await prisma.membership.count()
+    const trainer = await prisma.user.count({ where: { admin: true } })
+    const equipments = await prisma.equipment.count()
+    return res.render("admin", { member: users, memberships: membership, trainers: trainer, equipments: equipments })
 })
+
+// APP.get('/fetchUsers', async (req: Request, res: Response) => {
+//     const users = await prisma.user.count({ where: { admin: false } });
+//     const membership = await prisma.membership.count()
+//     const trainer = await prisma.user.count({ where: { admin: true } })
+//     const equipments = await prisma.equipment.count()
+//     res.render;
+// });
+
 
 APP.listen(PORT, () => {
     console.log(`server running on http://localhost:${PORT}`)

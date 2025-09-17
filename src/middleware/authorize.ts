@@ -6,12 +6,7 @@ const prisma = new PrismaClient()
 
 
 export default async function adminCheck(req: Request, res: Response, next: Function) {
-    // const auth = req.headers.authorization;
-    // if (!auth) return res.status(400).json({ status: "invalid request" });
-    // if (!auth.startsWith("Bearer ")) return res.status(400).json({ status: "invalid request" });
 
-    // const accessTokenParts = auth.split(" ");
-    // const aTkn = accessTokenParts[1];
     let refreshTkn = req.cookies["refresh-token"]
     try {
         if (!(await checkIfAdmin(refreshTkn))) return res.status(401).json({ status: "you are unauthorized to access this page" });

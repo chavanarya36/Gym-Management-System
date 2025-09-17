@@ -33,6 +33,27 @@ body {
     box-shadow: 0 6px 7px -3px rgba(0, 0, 0, 0.35);
 }
 
+.logout {
+    color: white;
+    position: absolute;
+    right: 5rem;
+    font-size: 18px;
+    background-color: #9e9ea47c;
+    border-radius: 5px;
+    width: 100px;
+    height: 30px;
+    outline: none;
+    padding: 3px;
+}
+
+.header-left {
+    display: none;
+}
+
+.header-right {
+    display: none;
+}
+
 .menu-icon {
     display: none;
 }
@@ -61,8 +82,12 @@ body {
 }
 
 .sidebar-brand {
-    margin-top: 15px;
+    /* margin-top: 15px;
     font-size: 20px;
+    font-weight: 700; */
+    margin-left: 23px;
+    color: #9e9ea495;
+    font-size: 25px;
     font-weight: 700;
 }
 

@@ -2,7 +2,7 @@ let logout = document.querySelector(".logoutBtn")
 
 logout.addEventListener("click", (e) => {
     e.preventDefault()
-    fetch("http://localhost:8080/auth/logout", {
+    fetch("http://localhost:7000/auth/logout", {
         method: "POST", // Assuming you are making a POST request
         headers: {
             "Content-Type": "application/json",

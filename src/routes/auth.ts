@@ -1,5 +1,5 @@
 import express, { Request, Response, Router } from 'express';
-import { PrismaClient, User } from '@prisma/client';
+import { PrismaClient } from '@prisma/client';
 import bcrypt from "bcrypt";
 import jwt from 'jsonwebtoken';
 // import { validateRegister } from '../validators/schemaValidators'
@@ -115,7 +115,7 @@ router.post("/regenrate", async (req: Request, res: Response) => {
     return res.json({ status: "Access Tkn Regenrated", token: aTkn }).status(200)
 })
 
-async function generateAccessAndRefreshToken(user: User, res: Response) {
+async function generateAccessAndRefreshToken(user: { id: number; name: string | null; admin: boolean; }, res: Response) {
     let accesstoken = jwt.sign({ id: user.id, name: user.name, auth: user.admin }, ASECRET, { expiresIn: AEXPIRY })
     let refreshtoken = jwt.sign({ id: user.id }, RSECRET, { expiresIn: REXPIRTY })
 

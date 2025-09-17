@@ -6,7 +6,7 @@ function validatedFetch(url, body, fun) {
         }
     ).then(res => res.json()).then(res => {
         if (res.status === "token expired") {
-            fetch("http://localhost:8080/auth/regenrate", {
+            fetch("http://localhost:7000/auth/regenrate", {
                 headers: {
                     "Authorization": `Bearer ${localStorage.getItem("refreshToken")}`
                 },

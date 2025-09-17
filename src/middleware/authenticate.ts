@@ -7,7 +7,7 @@ export default async function authenticCheck(req: Request, res: Response, next: 
     if (!auth.startsWith("Bearer ")) return res.json({ status: "invalid request" }).status(400);
 
     const accessTokenParts = auth.split(' ');
-    const aTkn = accessTokenParts[1].replace(/^"|"$/g, '');;
+    const aTkn = accessTokenParts[1].replace(/^"|"$/g, '');
 
     try {
         let decoded = jwt.verify(aTkn, process.env.AUTH_ACCESS_TOKEN_SECRET || "SUPER SECRET")
